@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOIR | Fine Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0c0a;--surface:#17150f;--line:#302b22;--fg:#efe6d4;--muted:#a69b84;--gold:#c9ad7c;--dark:#14110b;--display:"Cormorant Garamond",Georgia,serif;--body:"Jost",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:300 16px/1.65 var(--body)}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;margin:0}p{margin:0}button,a{font:inherit}button{cursor:pointer;color:inherit}.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+header{position:sticky;top:0;z-index:10;background:rgba(13,12,10,.96);border-bottom:1px solid var(--line)}.bar{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{font:500 29px var(--display);letter-spacing:.35em;text-decoration:none;color:var(--fg)}nav{display:flex;gap:28px}nav a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--muted)}nav a:hover{color:var(--gold)}
+.cartbtn,.btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:11px 19px;text-transform:uppercase;letter-spacing:.15em;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px}.btn.solid{background:var(--gold);color:var(--dark)}.btn:hover,.cartbtn:hover{background:var(--gold);color:var(--dark)}.count{background:var(--gold);color:var(--dark);border-radius:50%;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px}
+.hero{padding:76px 0 65px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.hero h1{font-size:clamp(90px,16vw,180px);letter-spacing:.06em;margin:12px 0}.lead{font:italic 28px/1.2 var(--display);color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.plate{width:100%;max-width:390px;justify-self:center}.plate circle,.plate path{stroke:var(--gold)}.spin{transform-origin:200px 200px;animation:spin 80s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.facts{border-block:1px solid var(--line)}.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}.fact{text-align:center;padding:25px;border-left:1px solid var(--line)}.fact:first-child{border:0}.fact b{display:block;color:var(--gold);font:500 31px var(--display)}.fact span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+section{padding:82px 0}.story{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.story h2,.head h2{font-size:clamp(38px,6vw,58px);margin:12px 0}.story p:not(.eyebrow){color:var(--muted);margin-top:15px;max-width:48ch}.quote{padding:38px;border:1px solid var(--line);background:var(--surface)}.quote p{font:italic 27px/1.25 var(--display)}.quote small{display:block;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-top:20px}
+.head{text-align:center;max-width:650px;margin:0 auto 35px}.head>p:last-child{color:var(--muted);margin-top:12px}.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:30px}.tab{background:none;border:0;border-bottom:1px solid var(--line);padding:12px 20px;color:var(--muted);letter-spacing:.18em;text-transform:uppercase;font-size:12px}.tab.active{color:var(--gold);border-color:var(--gold)}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 45px}.item{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:76px 1fr auto;gap:5px 15px;align-items:start}.pic{width:76px;height:76px;grid-row:1/4;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font:30px var(--display);background:var(--surface)}.item h3{font-size:24px}.price{font:24px var(--display);color:var(--gold);white-space:nowrap}.desc{grid-column:2/4;color:var(--muted);font-size:14px}.ctl{grid-column:2/4;justify-self:end}.add,.step{border:1px solid var(--line);background:transparent;color:var(--fg);padding:7px 13px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.add:hover{border-color:var(--gold);color:var(--gold)}.step{display:flex;align-items:center;padding:0}.step button{border:0;background:none;color:var(--gold);width:32px;height:32px;font-size:18px}.step span{min-width:24px;text-align:center}
+.reserve{background:var(--surface);border-block:1px solid var(--line)}.form{max-width:720px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:grid;gap:6px}.full{grid-column:1/-1}label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}input,select,textarea{width:100%;padding:12px;background:var(--bg);color:var(--fg);border:1px solid var(--line);font:inherit}textarea{min-height:75px}.message{grid-column:1/-1;color:var(--gold);text-align:center;padding:15px;border:1px solid var(--gold);display:none}
+footer{padding:55px 0 30px}.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}.fgrid h4{font-size:11px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin:0 0 10px}.fgrid p{color:var(--muted);font-size:14px}.copy{border-top:1px solid var(--line);margin-top:35px;padding-top:18px;color:var(--muted);font-size:11px;letter-spacing:.15em}
+.overlay{position:fixed;inset:0;background:#000a;z-index:20;display:none}.overlay.open{display:block}.drawer{position:fixed;z-index:21;right:0;top:0;bottom:0;width:min(430px,100%);background:var(--surface);border-left:1px solid var(--line);transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.dhead{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.dhead h2{font-size:30px}.x{border:0;background:none;color:var(--muted);font-size:28px}.dbody{padding:12px 22px 25px;overflow:auto;flex:1}.cartline{display:grid;grid-template-columns:1fr auto;gap:7px;padding:14px 0;border-bottom:1px solid var(--line)}.cartline b{font:20px var(--display)}.cartline .price{font-size:20px}.cartline .step{grid-column:1}.remove{grid-column:2;grid-row:2;justify-self:end;background:none;border:0;color:var(--muted)}.sum{padding:18px 0}.sum div{display:flex;justify-content:space-between;color:var(--muted);padding:4px 0}.sum .total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;color:var(--fg);font:25px var(--display)}.checkout{display:grid;gap:12px}.mode{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mode label{border:1px solid var(--line);padding:10px 3px;text-align:center;font-size:10px;cursor:pointer}.mode input{position:absolute;opacity:0;width:1px}.mode input:checked+label{border-color:var(--gold);color:var(--gold)}.empty{text-align:center;color:var(--muted);padding:45px 8px}.empty h3{font-size:28px;color:var(--fg);margin-bottom:8px}.toast{position:fixed;z-index:30;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--gold);color:var(--dark);padding:10px 20px;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding:45px 0}.plate{max-width:220px;justify-self:start;order:-1}.story{grid-template-columns:1fr;gap:28px}.items{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}section{padding:60px 0}}
+@media(max-width:520px){.facts .wrap{grid-template-columns:1fr}.fact{border-left:0;border-top:1px solid var(--line);padding:17px}.fact:first-child{border-top:0}.form{grid-template-columns:1fr}.item{grid-template-columns:64px 1fr auto;gap:5px 11px}.pic{width:64px;height:64px}.item h3{font-size:21px}.price{font-size:20px}.desc,.ctl{grid-column:2/4}.logo{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="#top">NOIR</a>
+<nav><a href="#story">Story</a><a href="#menu">Menu</a><a href="#reserve">Reserve</a><a href="#visit">Visit</a></nav>
+<button class="cartbtn" id="openCart" type="button">Order <span class="count" id="count">0</span></button>
+</div></header>
+<main id="top">
+<div class="wrap hero"><div><p class="eyebrow">Fine dining · Since 2019</p><h1>Noir</h1><p class="lead">An evening, slowly, in candlelight.</p><div class="actions"><a class="btn solid" href="#menu">Explore the menu</a><a class="btn" href="#reserve">Reserve a table</a></div></div>
+<svg class="plate" viewBox="0 0 400 400" aria-label="Decorative plate illustration"><g fill="none" stroke-width="1"><circle cx="200" cy="200" r="190" opacity=".35"/><circle cx="200" cy="200" r="150" opacity=".6"/><circle cx="200" cy="200" r="104"/><g class="spin"><circle cx="200" cy="200" r="170" stroke-dasharray="1 9" stroke-width="2.4"/></g><path d="M150 232c28 18 72 18 100 0"/><path d="M168 188c10-26 26-40 44-44 14 8 22 22 18 42-8 20-30 28-50 18-6-4-10-10-12-16z" fill="#c9ad7c" fill-opacity=".14"/><path d="M200 144c-4 20-4 44 4 66"/><circle cx="244" cy="214" r="6" fill="#c9ad7c"/></g></svg></div>
+<div class="facts"><div class="wrap"><div class="fact"><b>7 courses</b><span>Tasting menu</span></div><div class="fact"><b>Wood-fired</b><span>Open kitchen</span></div><div class="fact"><b>12 tables</b><span>Intimate by design</span></div></div></div>
+<section id="story"><div class="wrap story"><div><p class="eyebrow">Our story</p><h2>Cooked over fire, served in the dark.</h2><p>Noir began with one idea: dim the room, and the plate becomes the only light. Our chefs cook over open flame with produce from small farms, then serve it slowly, one course at a time.</p><p>Come for a long dinner, a quiet anniversary or a late evening.</p></div><div class="quote"><p>“The most memorable table in the city, and the quietest.”</p><small>Guest review</small></div></div></section>
+<section id="menu"><div class="wrap"><div class="head"><p class="eyebrow">The menu</p><h2>Order for the table</h2><p>Add dishes to your order for dine-in, pickup or delivery.</p></div><div class="tabs" id="tabs"></div><div class="items" id="items"></div></div></section>
+<section class="reserve" id="reserve"><div class="wrap"><div class="head"><p class="eyebrow">Reservations</p><h2>Book your evening</h2><p>Request a table and we will confirm by phone.</p></div>
+<form class="form" id="resForm"><div class="field"><label for="rName">Full name</label><input id="rName" required placeholder="Your name"></div><div class="field"><label for="rPhone">Phone</label><input id="rPhone" type="tel" required placeholder="0300 1234567"></div><div class="field"><label for="rDate">Date</label><input id="rDate" type="date" required></div><div class="field"><label for="rTime">Time</label><select id="rTime"><option>7:00 PM</option><option>7:30 PM</option><option selected>8:00 PM</option><option>8:30 PM</option><option>9:00 PM</option><option>9:30 PM</option><option>10:00 PM</option></select></div><div class="field full"><label for="rGuests">Guests</label><select id="rGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div><button class="btn solid full" type="submit">Request reservation</button><div class="message" id="resMessage"></div></form></div></section>
+<section id="visit"><div class="wrap fgrid"><div><a class="logo" href="#top">NOIR</a><p style="margin-top:12px">Fine dining by candlelight. Demo website for presentation.</p></div><div><h4>Hours</h4><p>Tuesday to Thursday<br>7 PM – 11 PM<br>Friday to Sunday<br>7 PM – 12 AM<br>Closed Mondays</p></div><div><h4>Find us</h4><p>12 Maple Lane, Gulberg<br>Lahore, Pakistan<br>+92 300 000 0000<br>hello@noir.example</p></div></div><div class="wrap"><p class="copy">© 2026 Noir. Demo website.</p></div></section>
+</main>
+<div class="overlay" id="overlay"></div><aside class="drawer" id="drawer" aria-label="Your order"><div class="dhead"><h2>Your order</h2><button class="x" id="closeCart" type="button" aria-label="Close">&times;</button></div><div class="dbody" id="dbody"></div></aside><div class="toast" id="toast"></div>
+<script>
+// @ts-nocheck
+(function(){
+"use strict";
+const MENU={
+starters:{label:"Starters",items:[
+{id:"s1",name:"Seared scallops",desc:"Cauliflower purée, brown butter, crisp capers.",price:2400},
+{id:"s2",name:"Beef tartare",desc:"Hand-cut fillet, quail yolk, smoked sea salt.",price:2100},
+{id:"s3",name:"Burrata",desc:"Charred peach, basil oil, aged balsamic.",price:1800},
+{id:"s4",name:"Wild mushroom velouté",desc:"Roasted mushroom, truffle cream, chive oil.",price:1500}]},
+mains:{label:"Mains",items:[
+{id:"m1",name:"Wagyu ribeye",desc:"250 g over embers, bone-marrow jus, smoked potato.",price:7800},
+{id:"m2",name:"Rack of lamb",desc:"Pistachio crust, mint pea purée, red wine reduction.",price:5200},
+{id:"m3",name:"Pan-roasted sea bass",desc:"Saffron beurre blanc, fennel, blistered tomato.",price:4600},
+{id:"m4",name:"Black truffle tagliatelle",desc:"Fresh egg pasta, aged parmesan, shaved truffle.",price:3600},
+{id:"m5",name:"Roast chicken supreme",desc:"Tarragon jus, pomme purée, glazed carrots.",price:3200}]},
+desserts:{label:"Desserts",items:[
+{id:"d1",name:"Dark chocolate sphere",desc:"Hot salted caramel, praline.",price:1600},
+{id:"d2",name:"Vanilla crème brûlée",desc:"Madagascan vanilla, caramelised sugar crust.",price:1200},
+{id:"d3",name:"Pistachio rose mille-feuille",desc:"Light pastry, rose cream, crushed pistachio.",price:1400},
+{id:"d4",name:"Cheese plate",desc:"Three aged cheeses, walnut bread, fig chutney.",price:1900}]},
+drinks:{label:"Drinks",items:[
+{id:"k1",name:"Sparkling rose lemonade",desc:"Rose syrup, lemon, soda, fresh mint.",price:700},
+{id:"k2",name:"Saffron chai",desc:"Black tea, saffron, cardamom, steamed milk.",price:500},
+{id:"k3",name:"Still or sparkling water",desc:"750 ml bottle, served chilled.",price:400}]}
+};
+const byId={};Object.values(MENU).forEach(cat=>cat.items.forEach(item=>byId[item.id]=item));
+const cart={};let active="starters",mode="dine";
+const $=id=>document.getElementById(id);
+const money=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
+function showToast(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove("show"),1800)}
+function total(){let sub=0,count=0;Object.keys(cart).forEach(id=>{sub+=byId[id].price*cart[id];count+=cart[id]});return{sub,service:sub*.10,total:sub*1.10,count}}
+function quantityControl(id){const q=cart[id]||0;return q?`<div class="step"><button type="button" data-action="minus" data-id="${id}">−</button><span>${q}</span><button type="button" data-action="plus" data-id="${id}">+</button></div>`:`<button class="add" type="button" data-action="add" data-id="${id}">Add to order</button>`}
+function renderTabs(){$("tabs").innerHTML=Object.keys(MENU).map(key=>`<button class="tab ${key===active?"active":""}" type="button" data-category="${key}">${MENU[key].label}</button>`).join("")}
+function renderItems(){$("items").innerHTML=MENU[active].items.map(item=>`<article class="item"><div class="pic" aria-hidden="true">✦</div><h3>${item.name}</h3><span class="price">${money(item.price)}</span><p class="desc">${item.desc}</p><div class="ctl">${quantityControl(item.id)}</div></article>`).join("")}
+function renderCart(){
+const t=total();$("count").textContent=t.count;const body=$("dbody");
+if(!t.count){body.innerHTML='<div class="empty"><h3>Your order is empty</h3><p>Choose a dish from the menu to get started.</p><a class="btn" href="#menu" id="browseMenu" style="margin-top:20px">Browse menu</a></div>';return}
+const lines=Object.keys(cart).filter(id=>cart[id]>0).map(id=>{const item=byId[id];return `<div class="cartline"><b>${item.name}</b><span class="price">${money(item.price*cart[id])}</span><div class="step"><button type="button" data-action="minus" data-id="${id}">−</button><span>${cart[id]}</span><button type="button" data-action="plus" data-id="${id}">+</button></div><button class="remove" type="button" data-action="remove" data-id="${id}">Remove</button></div>`}).join("");
+body.innerHTML=lines+`<div class="sum"><div><span>Subtotal</span><span>${money(t.sub)}</span></div><div><span>Service charge (10%)</span><span>${money(t.service)}</span></div><div class="total"><span>Total</span><span>${money(t.total)}</span></div></div>
+<form class="checkout" id="checkout"><div class="mode"><div><input type="radio" name="mode" id="dine" value="dine" ${mode==="dine"?"checked":""}><label for="dine">DINE-IN</label></div><div><input type="radio" name="mode" id="pickup" value="pickup" ${mode==="pickup"?"checked":""}><label for="pickup">PICKUP</label></div><div><input type="radio" name="mode" id="delivery" value="delivery" ${mode==="delivery"?"checked":""}><label for="delivery">DELIVERY</label></div></div>
+<div class="field"><label for="cName">Your name</label><input id="cName" required placeholder="Full name"></div><div class="field"><label for="cPhone">Phone number</label><input id="cPhone" type="tel" required placeholder="03xx xxxxxxx"></div>
+<div class="field" id="tableField"><label for="cTable">Table number</label><input id="cTable" placeholder="e.g. 7"></div><div class="field" id="addressField" hidden><label for="cAddress">Delivery address</label><textarea id="cAddress"></textarea></div>
+<div class="field"><label for="cNote">Order notes</label><textarea id="cNote" placeholder="Any special instructions?"></textarea></div><button class="btn solid" type="submit">Place demo order · ${money(t.total)}</button></form>`;
+}
+function setQuantity(id,q){if(q<=0)delete cart[id];else cart[id]=q;renderItems();renderCart()}
+function openCart(){$("drawer").classList.add("open");$("overlay").classList.add("open");renderCart()}
+function closeCart(){$("drawer").classList.remove("open");$("overlay").classList.remove("open")}
+document.addEventListener("click",event=>{
+const target=event.target.closest("button,a");if(!target)return;
+if(target.dataset.category){active=target.dataset.category;renderTabs();renderItems();return}
+const action=target.dataset.action,id=target.dataset.id;
+if(action==="add"){setQuantity(id,1);showToast(byId[id].name+" added to order")}
+if(action==="plus")setQuantity(id,(cart[id]||0)+1);
+if(action==="minus")setQuantity(id,(cart[id]||0)-1);
+if(action==="remove")setQuantity(id,0);
+if(target.id==="openCart")openCart();
+if(target.id==="closeCart"||target.id==="overlay")closeCart();
+if(target.id==="browseMenu")closeCart();
+});
+$("overlay").addEventListener("click",closeCart);$("closeCart").addEventListener("click",closeCart);$("openCart").addEventListener("click",openCart);
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeCart()});
+document.addEventListener("change",event=>{if(event.target.name==="mode"){mode=event.target.value;$("tableField").hidden=mode!=="dine";$("addressField").hidden=mode!=="delivery"}});
+document.addEventListener("submit",event=>{
+if(event.target.id==="checkout"){
+event.preventDefault();const name=$("cName").value.trim(),phone=$("cPhone").value.trim(),address=$("cAddress").value.trim();
+if(!name||phone.replace(/\D/g,"").length<7){showToast("Please enter your name and a valid phone number.");return}
+if(mode==="delivery"&&!address){showToast("Please enter your delivery address.");return}
+const orderText=Object.keys(cart).filter(id=>cart[id]>0).map(id=>`${byId[id].name} x ${cart[id]}`).join(", ");
+$("dbody").innerHTML=`<div class="empty"><h3>Demo order received!</h3><p>Thank you, ${name}. This is a portfolio demo; no restaurant has received this order.</p><p style="margin-top:14px">${orderText}</p><button class="btn" id="finishOrder" type="button" style="margin-top:20px">Back to menu</button></div>`;
+Object.keys(cart).forEach(id=>delete cart[id]);$("count").textContent="0";renderItems();
+}
+if(event.target.id==="resForm"){
+event.preventDefault();const name=$("rName").value.trim(),phone=$("rPhone").value.trim(),date=$("rDate").value;
+if(!name||phone.replace(/\D/g,"").length<7||!date){showToast("Please complete all reservation details.");return}
+const readable=new Date(date+"T00:00:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+$("resMessage").style.display="block";$("resMessage").textContent=`Thank you, ${name}. Your request for ${$("rGuests").value} guest(s) on ${readable} at ${$("rTime").value} has been recorded in this demo. No real booking has been sent.`;
+}
+});
+document.addEventListener("click",event=>{if(event.target.id==="finishOrder"){$("dbody").innerHTML='<div class="empty"><h3>Your order is empty</h3><p>Choose a dish from the menu to get started.</p></div>';closeCart()}});
+const today=new Date();$("rDate").min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+renderTabs();renderItems();renderCart();
+})();
+</script>
+</body>
+</html>
